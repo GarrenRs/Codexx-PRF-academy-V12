@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-portfolio-theme="luxury-gold">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Codexx Academy - The leading platform for managing professional portfolios, clients, and digital growth.">
+    <meta name="keywords" content="portfolio, client management, professional development, Codexx Academy, CV, analytics">
+    <title>Codexx Academy | Professional Portfolio Management Platform</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8941F;
+            --bg-black: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8941F 100%);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Universal text color consistency */
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+        }
+
+        p, span, li, div, a {
+            color: #ffffff;
+        }
+
+        .text-secondary {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.75) !important;
+        }
+
+        .text-white {
+            color: #ffffff !important;
+        }
+
+        small, .small {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .navbar {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            color: var(--primary-gold) !important;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 160px 0 100px;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            border: none;
+            color: #000;
+            font-weight: 700;
+            padding: 12px 35px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            color: #000;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px 40px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .pricing-card.pro {
+            border: 2px solid var(--primary-gold);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-badge {
+            background: var(--gold-gradient);
+            color: #000;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .footer {
+            background: #050505;
+            padding: 50px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">CODEXX ACADEMY</a>
+            <div class="ms-auto d-flex gap-3 align-items-center">
+                {% if session.get('admin_logged_in') %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-gold btn-sm">
+                        <i class="fas fa-th-large me-2"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('user_portfolio', username=session.get('username')) }}" class="btn btn-gold btn-sm">
+                        <i class="fas fa-user me-2"></i>My Portfolio
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_login') }}" class="btn btn-link text-white text-decoration-none fw-bold">Login</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-gold">Get Started</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero text-center">
+        <div class="container">
+            <div class="mb-4">
+                <span class="badge rounded-pill px-4 py-2" style="background: rgba(212, 175, 55, 0.1); border: 1px solid var(--primary-gold); color: var(--primary-gold); font-weight: 600;">
+                    <i class="fas fa-graduation-cap me-2"></i> Codexx Professional Academy
+                </span>
+            </div>
+            {% if session.get('admin_logged_in') %}
+                <h1 class="display-3 mb-4 fw-black">Welcome Back, <span class="gold-text">{{ session.get('username') }}</span>.</h1>
+                <p class="lead mb-5 text-secondary mx-auto" style="max-width: 800px;">
+                    Your professional command center is ready. Manage your clients, track your analytics, and refine your digital authority. Every detail counts in the journey to mastery.
+                </p>
+                <div class="d-flex justify-content-center gap-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-gold btn-lg"><i class="fas fa-th-large me-2"></i>Dashboard Command</a>
+                    <a href="{{ url_for('user_portfolio', username=session.get('username')) }}" class="btn btn-outline-light btn-lg"><i class="fas fa-eye me-2"></i>View Live Identity</a>
+                </div>
+            {% else %}
+                <h1 class="display-3 mb-4 fw-black">Your <span class="gold-text">Professional Identity</span>, Mastered.</h1>
+                <p class="lead mb-5 text-secondary mx-auto" style="max-width: 800px;">
+                    Codexx isn't just a tool; it's an academy for the elite. We empower you to build a trust-building ecosystem that turns visitors into loyal clients through professional proof and elegant design.
+                </p>
+                <div class="d-flex justify-content-center gap-4">
+                    <a href="{{ url_for('register') }}" class="btn btn-gold btn-lg">Apply for Your Portfolio</a>
+                    <a href="#directory" class="btn btn-outline-light btn-lg">Explore Members</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Academy Intro Section -->
+    <section class="section-padding bg-black border-top border-bottom" style="border-color: rgba(212, 175, 55, 0.1) !important;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    {% if session.get('admin_logged_in') %}
+                        <h2 class="display-5 gold-text mb-4">Master Your Ecosystem</h2>
+                        <p class="text-secondary lead mb-4">Leverage the full power of the Academy to scale your professional presence.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3 d-flex align-items-center"><i class="fas fa-chart-line gold-text me-3 fs-4"></i> <span>Monitor visitor behavior with real-time analytics.</span></li>
+                            <li class="mb-3 d-flex align-items-center"><i class="fas fa-users-cog gold-text me-3 fs-4"></i> <span>Convert leads using your integrated CRM dashboard.</span></li>
+                            <li class="mb-3 d-flex align-items-center"><i class="fas fa-palette gold-text me-3 fs-4"></i> <span>Experiment with premium themes to match your evolving brand.</span></li>
+                        </ul>
+                        <a href="{{ url_for('dashboard_settings') }}" class="btn btn-outline-gold mt-3">Refine Settings</a>
+                    {% else %}
+                        <h2 class="display-5 gold-text mb-4">Why Join Codexx Academy?</h2>
+                        <p class="text-secondary lead mb-4">We provide more than just hosting. We provide the blueprint for digital authority and professional mastery.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle gold-text me-3 fs-4"></i> <span>Complete Dashboard CRM to manage leads effectively.</span></li>
+                            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle gold-text me-3 fs-4"></i> <span>Real-time Analytics to track your professional growth.</span></li>
+                            <li class="mb-3 d-flex align-items-center"><i class="fas fa-check-circle gold-text me-3 fs-4"></i> <span>Premium professional themes designed for conversion.</span></li>
+                        </ul>
+                    {% endif %}
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="p-5 rounded-circle d-inline-block" style="background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);">
+                        <i class="fas fa-shield-halved display-1 gold-text"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Directory Section -->
+    <section id="directory" class="section-padding">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="display-5 gold-text mb-2">Our Elite Members</h2>
+                    <p class="text-secondary mb-0">Discover the standard of excellence on Codexx</p>
+                </div>
+                <a href="{{ url_for('catalog') }}" class="btn btn-outline-gold">View Full Directory</a>
+            </div>
+            
+            <div class="row g-4">
+                {% set count = 0 %}
+                {% for username, portfolio in portfolios.items() %}
+                    {% if count < 3 %}
+                        <div class="col-md-4">
+                            <div class="feature-card text-center d-flex flex-column h-100">
+                                <div class="mb-3">
+                                    {% if portfolio.photo %}
+                                    <img src="{{ url_for('static', filename=portfolio.photo.replace('static/', '')) }}" alt="{{ portfolio.name }}" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover; border: 3px solid var(--primary-gold); padding: 3px;">
+                                    {% else %}
+                                    <div class="p-4 rounded-circle bg-dark d-inline-block border border-secondary mb-3">
+                                        <i class="fas fa-user-tie display-4 gold-text"></i>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <h3 class="h4 gold-text mb-1">{{ portfolio.name or username }}</h3>
+                                <p class="text-secondary small fw-bold mb-3">{{ portfolio.title or 'Academy Member' }}</p>
+                                <p class="text-secondary small mb-4 flex-grow-1">
+                                    {{ (portfolio.description or portfolio.about or 'Elite member of the Codexx Professional Academy.') | truncate(100) }}
+                                </p>
+                                <div class="mt-auto">
+                                    <a href="{{ url_for('user_portfolio', username=username) }}" class="btn btn-sm btn-gold px-4">Visit Identity</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% set count = count + 1 %}
+                    {% endif %}
+                {% else %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-users display-1 gold-text opacity-25 mb-4"></i>
+                    <p class="text-secondary">Academy identities are being verified. Check back shortly!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% if session.get('admin_logged_in') %}
+    <section id="user-status" class="section-padding bg-black border-top" style="border-color: rgba(212, 175, 55, 0.1) !important;">
+        <div class="container text-center">
+            <h2 class="display-5 gold-text mb-5">Master Your Command Center</h2>
+            <div class="row g-4 text-start">
+                <div class="col-md-4">
+                    <div class="feature-card h-100">
+                        <i class="fas fa-signal feature-icon"></i>
+                        <h3 class="h4 gold-text">Identity Status</h3>
+                        <p class="text-secondary small">Your professional authority is live. Review your public presentation to ensure it meets the Academy standard.</p>
+                        <a href="{{ url_for('user_portfolio', username=session.get('username')) }}" class="btn btn-sm btn-outline-gold mt-auto">Check Live View</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100">
+                        <i class="fas fa-envelope-open-text feature-icon"></i>
+                        <h3 class="h4 gold-text">Engagement</h3>
+                        <p class="text-secondary small">New interactions have been logged. Access your command center to convert visitors into loyal clients.</p>
+                        <a href="{{ url_for('dashboard_messages') }}" class="btn btn-sm btn-outline-gold mt-auto">Manage Leads</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100">
+                        <i class="fas fa-tools feature-icon"></i>
+                        <h3 class="h4 gold-text">Mastery Tools</h3>
+                        <p class="text-secondary small">Refine your projects and skill proof. Every update strengthens your digital trust ecosystem.</p>
+                        <a href="{{ url_for('dashboard_projects') }}" class="btn btn-sm btn-outline-gold mt-auto">Refine Content</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% else %}
+    <section id="get-started" class="section-padding bg-black">
+        <div class="container text-center">
+            <h2 class="display-5 gold-text mb-4">Ready to Join the Academy?</h2>
+            <p class="lead text-secondary mb-5 mx-auto" style="max-width: 700px;">Get your own professional portfolio with a full control dashboard today. New accounts start with demo access to explore all features.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-gold btn-lg px-5 py-3 fs-4">Request My Portfolio Now</a>
+        </div>
+    </section>
+    {% endif %}
+
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row g-4 mb-5 text-start">
+                <div class="col-lg-4">
+                    <h3 class="gold-text mb-3">CODEXX ACADEMY</h3>
+                    <p class="text-secondary small">The elite ecosystem for professional digital identities. We empower experts to turn their knowledge into authority and mastery through our comprehensive academy platform.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="text-white mb-3">Mastery</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="{{ url_for('index') }}" class="text-secondary text-decoration-none">Academy Home</a></li>
+                        <li><a href="{{ url_for('catalog') }}" class="text-secondary text-decoration-none">Member Directory</a></li>
+                        {% if not session.get('admin_logged_in') %}
+                        <li><a href="{{ url_for('register') }}" class="text-secondary text-decoration-none">Apply for Access</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="text-white mb-3">Resources</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-secondary text-decoration-none">Mastery Guide</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Elite Standards</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Legal Framework</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 text-lg-end">
+                    <h5 class="text-white mb-3">Digital Presence</h5>
+                    <div class="mb-3 d-flex justify-content-lg-end gap-3">
+                        <a href="#" class="text-white"><i class="fab fa-linkedin fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fs-5"></i></a>
+                    </div>
+                    {% if session.get('admin_logged_in') %}
+                        <div class="mt-4">
+                            <span class="badge-user-type">Academy Member: {{ session.get('username') }}</span>
+                            <div class="mt-2">
+                                <a href="{{ url_for('dashboard_login') }}?logout=true" class="text-secondary small text-decoration-none"><i class="fas fa-sign-out-alt me-1"></i>Secure Logout</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <hr style="border-color: rgba(212, 175, 55, 0.1);">
+            <div class="text-center pt-3">
+                <p class="text-muted small">© {{ current_year }} Codexx Academy. Authority Through Mastery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

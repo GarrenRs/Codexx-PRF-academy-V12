@@ -1,0 +1,175 @@
+{
+  "name": "Demo Portfolio - Codexx",
+  "title": "Web Developer & Designer",
+  "description": "Experience the power of Codexx Portfolio Platform with this interactive demo",
+  "photo": "static/assets/profile-placeholder.svg",
+  "about": "Welcome to the Codexx Portfolio Platform! This is a live demo showcasing all the features available in our professional portfolio management system. Feel free to explore and customize this demo to see how your portfolio would look.",
+  "skills": [
+    {
+      "name": "Web Development",
+      "level": 90
+    },
+    {
+      "name": "UI/UX Design",
+      "level": 85
+    },
+    {
+      "name": "JavaScript",
+      "level": 88
+    },
+    {
+      "name": "React.js",
+      "level": 85
+    },
+    {
+      "name": "Python",
+      "level": 80
+    }
+  ],
+  "projects": [],
+  "contact": {
+    "email": "demo@codexx.com",
+    "phone": "+1 234 567 8900",
+    "location": "San Francisco, CA"
+  },
+  "social": {},
+  "messages": [],
+  "visitors": {
+    "total": 0,
+    "today": [],
+    "unique_ips": []
+  },
+  "settings": {
+    "theme": "luxury-gold"
+  },
+  "clients": [],
+  "users": [
+    {
+      "id": 1,
+      "username": "Codexx",
+      "password_hash": "scrypt:32768:8:1$uyyZEMwOQIC029ur$88a1127cac83a648715269f74f1e46b838d7d6aa81bc4a46f1daf7f6137749adc4943284b41277b0c8cb069d9376ceb58666b567494d87cee70ed7e1ea4ce889",
+      "email": "raesondark@gmail.com",
+      "role": "user",
+      "is_demo": true,
+      "created_at": "2025-12-30 00:27:03"
+    },
+    {
+      "id": 2,
+      "username": "admin",
+      "password_hash": "scrypt:32768:8:1$2LOfoN3vck4aNXB5$8f9b272697c871410394fdb599f0df4ea979d3fbccb78b625b86ca570b9248e2566dae9efa6906bfb1207a8af1869e068920c3fefcb221ca7c63d11c2f0a2fe7",
+      "email": "Raesondark@gmail.com",
+      "role": "admin",
+      "is_demo": true,
+      "created_at": "2025-12-30 00:33:07"
+    }
+  ],
+  "portfolios": {
+    "Codexx": {
+      "username": "Codexx",
+      "name": "",
+      "title": "",
+      "description": "",
+      "about": "",
+      "photo": "",
+      "skills": [],
+      "projects": [],
+      "messages": [],
+      "clients": [],
+      "contact": {
+        "email": "",
+        "phone": "",
+        "location": ""
+      },
+      "social": {
+        "linkedin": "",
+        "github": "",
+        "twitter": "",
+        "instagram": "",
+        "facebook": "",
+        "youtube": "",
+        "behance": "",
+        "dribbble": ""
+      },
+      "settings": {
+        "theme": "luxury-gold"
+      },
+      "visitors": {
+        "total": 5,
+        "today": [
+          {
+            "ip": "105.235.128.15, 10.83.5.96",
+            "timestamp": "2025-12-30 00:27:58",
+            "date": "2025-12-30"
+          },
+          {
+            "ip": "105.235.128.15, 10.83.10.136",
+            "timestamp": "2025-12-30 00:28:31",
+            "date": "2025-12-30"
+          },
+          {
+            "ip": "105.235.128.15, 10.83.10.136",
+            "timestamp": "2025-12-30 00:28:46",
+            "date": "2025-12-30"
+          },
+          {
+            "ip": "105.235.128.15, 10.83.6.241",
+            "timestamp": "2025-12-30 00:29:03",
+            "date": "2025-12-30"
+          },
+          {
+            "ip": "105.235.128.15, 10.83.1.85",
+            "timestamp": "2025-12-30 00:32:03",
+            "date": "2025-12-30"
+          },
+          {
+            "ip": "105.235.128.15, 10.83.4.47",
+            "timestamp": "2025-12-30 00:38:58",
+            "date": "2025-12-30"
+          }
+        ],
+        "unique_ips": [
+          "105.235.128.15, 10.83.5.96",
+          "105.235.128.15, 10.83.10.136",
+          "105.235.128.15, 10.83.6.241",
+          "105.235.128.15, 10.83.1.85",
+          "105.235.128.15, 10.83.4.47"
+        ]
+      }
+    },
+    "admin": {
+      "username": "admin",
+      "name": "",
+      "title": "",
+      "description": "",
+      "about": "",
+      "photo": "",
+      "skills": [],
+      "projects": [],
+      "messages": [],
+      "clients": [],
+      "contact": {
+        "email": "",
+        "phone": "",
+        "location": ""
+      },
+      "social": {
+        "linkedin": "",
+        "github": "",
+        "twitter": "",
+        "instagram": "",
+        "facebook": "",
+        "youtube": "",
+        "behance": "",
+        "dribbble": ""
+      },
+      "settings": {
+        "theme": "luxury-gold"
+      },
+      "visitors": {
+        "total": 0,
+        "today": [],
+        "unique_ips": []
+      }
+    }
+  }
+}
